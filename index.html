@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دليل استخدام ثيم بُن — Bunn Theme Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f5f2;
+      --ink: #141414;
+      --muted: #63615e;
+      --accent: #b07246;
+      --border: #e8e6e1;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .version-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+      aside { position: static !important; }
+    }
+    aside {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    aside h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    aside ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    aside a {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    aside a:hover {
+      background: #ffffff;
+      color: var(--accent);
+    }
+    .hero-card {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 36px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .hero-card h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.25;
+    }
+    .hero-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 640px;
+      font-size: 15px;
+    }
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 84px;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 17px;
+      margin: 22px 0 8px;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--muted); }
+    ol, ul { margin: 0 0 16px; padding-inline-start: 22px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    .note {
+      background: var(--surface);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface); color: var(--ink); font-weight: 600; }
+    td { color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    [data-lang="en"] { display: none; }
+    html[lang="en"] [data-lang="ar"] { display: none; }
+    html[lang="en"] [data-lang="en"] { display: block; }
+    html[lang="en"] aside [data-lang="en"] { display: flex; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span data-lang="ar">دليل ثيم بُن</span>
+        <span data-lang="en">Bunn Theme Docs</span>
+        <span class="version-pill">v1.1.2</span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btn-ar" onclick="setLang('ar')">العربية</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h3 data-lang="ar">محتويات الدليل</h3>
+      <h3 data-lang="en">Contents</h3>
+      <ul data-lang="ar">
+        <li><a href="#ar-about">١. ما هو ثيم بُن</a></li>
+        <li><a href="#ar-install">٢. التركيب والتفعيل</a></li>
+        <li><a href="#ar-sections">٣. أقسام الصفحة الرئيسية</a></li>
+        <li><a href="#ar-settings">٤. إعدادات الثيم والمظهر</a></li>
+        <li><a href="#ar-media">٥. مقاسات الصور واللغات</a></li>
+        <li><a href="#ar-troubleshooting">٦. التكاملات وحل المشاكل</a></li>
+        <li><a href="#ar-support">٧. الدعم الفني وسجل التغييرات</a></li>
+      </ul>
+      <ul data-lang="en">
+        <li><a href="#en-about">1. What Bunn is</a></li>
+        <li><a href="#en-install">2. Installation & Activation</a></li>
+        <li><a href="#en-sections">3. Homepage Sections</a></li>
+        <li><a href="#en-settings">4. Theme Settings</a></li>
+        <li><a href="#en-media">5. Image Sizes & RTL/LTR</a></li>
+        <li><a href="#en-troubleshooting">6. Integrations & Troubleshooting</a></li>
+        <li><a href="#en-support">7. Support & Changelog</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- ARABIC CONTENT -->
+      <div data-lang="ar">
+        <div class="hero-card">
+          <span class="kicker">دليل التاجر — منصة زد (Vitrin)</span>
+          <h1>دليل استخدام ثيم بُن (Bunn)</h1>
+          <p>ثيم متخصص لمحامص القهوة المختصة ومتاجر القهوة والتمر وصناديق الهدايا على منصة زد. الإصدار 1.1.2 — متوافق بالكامل مع العربية (RTL) والإنجليزية (LTR).</p>
+        </div>
+
+        <section id="ar-about">
+          <h2>١. ما هو ثيم بُن</h2>
+          <p>صُمّم ثيم <strong>بُن</strong> خصيصاً لمتاجر القهوة المختصة ومحامص البن ومتاجر الضيافة والقهوة والتمر، ليعرض أصل الحبة ومعالجتها ودرجة التحميص ويساعد العميل في اختيار المحصول الأنسب لذوقه وطريقة تحضيره.</p>
+          <div class="note">
+            <strong>حدود واضحة من البداية:</strong>
+            <ul>
+              <li>قسم «الاشتراك والخصم» يعرض الخطط ويربط بزر إلى منتج أو تطبيق الاشتراكات؛ الفوترة المتكررة تتم عبر تطبيق الاشتراكات لديك.</li>
+              <li>«شريط التقييمات» مخصص لتقييمات مختارة تكتبها بنفسك؛ أما تقييمات العملاء الحقيقية فتظهر تلقائياً في صفحة المنتج.</li>
+              <li>بطاقات طرق التحضير تربط إلى تصنيفات تنشئها أولاً في لوحة تحكم متجرك.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="ar-install">
+          <h2>٢. التركيب والتفعيل</h2>
+          <ol>
+            <li>افتح لوحة تحكم متجرك في <strong>زد</strong>.</li>
+            <li>انتقل إلى <strong>المتجر الإلكتروني ← القوالب (الثيمات)</strong>.</li>
+            <li>فعّل ثيم <strong>بُن (Bunn)</strong> واختر أحد القالبين الجاهزين (الداكن للمحامص أو الفاتح للهدايا والضيافة).</li>
+            <li>افتح <strong>محرر الثيم</strong> لتخصيص الأقسام والألوان والشعار.</li>
+          </ol>
+        </section>
+
+        <section id="ar-sections">
+          <h2>٣. أقسام الصفحة الرئيسية (١٣ قسماً)</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>البانر الرئيسي (Hero)</h4>
+              <p>يدعم صورة منفصلة لسطح المكتب والموبايل أو فيديو صامت متكرر، مع تدرج إضاءة وعنوان وزرين.</p>
+            </div>
+            <div class="card">
+              <h4>مزايا المحمصة (Roastery Highlights)</h4>
+              <p>بطاقات بأيقونات واضحة لإبراز التحميص الطازج، الشحن السريع، تغليف الهدايا، والدفع الآمن.</p>
+            </div>
+            <div class="card">
+              <h4>اختر قهوتك التفاعلي (Coffee Finder)</h4>
+              <p>يختار العميل طريقة التحضير والنكهة المفضلة فيظهر له فوراً المحصول الأنسب مع رابط مباشر للشراء.</p>
+            </div>
+            <div class="card">
+              <h4>بطاقات التحميص (Roast Profiles)</h4>
+              <p>تعرض صورة الكيس، الأصل، المعالجة، مؤشر درجة التحميص، ونوتات التذوق مع ربط مباشر بالمنتج.</p>
+            </div>
+            <div class="card">
+              <h4>طرق التحضير (Brew Methods)</h4>
+              <p>بطاقات مصوّرة (V60، إسبريسو، كولد برو، قهوة سعودية) تربط كل طريقة بتصنيفها في متجرك.</p>
+            </div>
+            <div class="card">
+              <h4>دليل التحضير (Brew Guide)</h4>
+              <p>خطوات الوصفة بالكمية والطحنة والزمن والنسبة وحرارة الماء بجدول أو بطاقات أو خط زمني.</p>
+            </div>
+            <div class="card">
+              <h4>عرض بعدّاد تنازلي (Countdown Offer)</h4>
+              <p>مؤقت حي (أيام، ساعات، دقائق، ثوانٍ) لعروض المواسم والباقات الخاصة.</p>
+            </div>
+            <div class="card">
+              <h4>بانرات ترويجية شبكية (Promo Bento)</h4>
+              <p>تصميم شبكي عصري لإبراز صناديق الضيافة وهدايا الشركات وأدوات التقطير.</p>
+            </div>
+            <div class="card">
+              <h4>قصة المحمصة بالأرقام (Brand Story)</h4>
+              <p>قسم تحريري بصورة مؤطّرة و٣ إحصائيات رئيسية تبني ثقة العملاء في علامتك التجارية.</p>
+            </div>
+            <div class="card">
+              <h4>الاشتراك والخصم (Subscribe &amp; Save)</h4>
+              <p>عرض خطط التوصيل الدوري ونسب التوفير وزر الاشتراك بترتيب مرن للصورة والنص.</p>
+            </div>
+            <div class="card">
+              <h4>شريط التقييمات (Reviews Strip)</h4>
+              <p>آراء عملاء مختارة مع نجوم وشارة «مشتري موثّق» ومتوسط التقييم عند وجود مراجعات.</p>
+            </div>
+            <div class="card">
+              <h4>المنتجات والتصنيفات</h4>
+              <p>عرض شبكي أو كاروسيل متكامل مع بطاقات منتجات موحّدة وشارات خصم وأنيميشن إضافة للسلة.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ar-settings">
+          <h2>٤. إعدادات الثيم والمظهر</h2>
+          <ul>
+            <li><strong>الألوان والهوية:</strong> من إعدادات التخطيط ← ألوان الثيم يمكنك تعديل الخلفية، السطح، اللون الأساسي، لون التمييز، واستدارة الحواف فتنعكس تلقائياً على المتجر بالكامل بما فيها شريط التمرير ونوافذ زد.</li>
+            <li><strong>الخطوط والمسافات:</strong> اختر عائلة الخط (IBM Plex Sans Arabic، Cairo، Tajawal، Almarai وغيرها) وحجم الخط الأساسي ومسافات الأقسام للموبايل وسطح المكتب.</li>
+            <li><strong>الهيدر وشريط الجوال:</strong> هيدر ثابت عند التمرير مع نافذة بحث عائمة، وشريط تنقل سفلي اختياري للجوال (يمكن تفعيله أو إيقافه من إعدادات الهيدر).</li>
+            <li><strong>زر واتساب العائم:</strong> من إعدادات التخطيط ← زر واتساب العائم فعّل الزر وأدخل رقمك مع رمز الدولة ورسالة ترحيبية اختيارية.</li>
+          </ul>
+        </section>
+
+        <section id="ar-media">
+          <h2>٥. المقاسات المقترحة للصور واللغات</h2>
+          <table>
+            <thead>
+              <tr><th>الموضع</th><th>المقاس المقترح (بكسل)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>البانر الرئيسي — سطح المكتب</td><td>1600 × 900 أو أكبر</td></tr>
+              <tr><td>البانر الرئيسي — الجوال</td><td>960 × 1242</td></tr>
+              <tr><td>بطاقات التحميص</td><td>800 × 1000 (نسبة 4:5)</td></tr>
+              <tr><td>بطاقات طرق التحضير والاشتراك</td><td>800 × 800 (مربع)</td></tr>
+              <tr><td>قصة المحمصة</td><td>960 × 760</td></tr>
+              <tr><td>الشعار</td><td>200 × 80 (سطح المكتب) / 150 × 60 (الجوال)</td></tr>
+            </tbody>
+          </table>
+          <p>يدعم الثيم اللغتين العربية (RTL) والإنجليزية (LTR) بشكل كامل وتلقائي عند تبديل لغة المتجر.</p>
+        </section>
+
+        <section id="ar-troubleshooting">
+          <h2>٦. التكاملات وحل المشاكل</h2>
+          <p><strong>مدعوم بالكامل:</strong> أدوات الدفع في السلة والمنتج، Apple Pay السريع، خصومات البنوك، نافذة المنطقة واللغة، نقاط الولاء، المفضلة، طلبات الإهداء، وتقييمات المنتج.</p>
+          <ol>
+            <li>عند عدم ظهور تعديل جديد في الألوان أو الخط، أعد تحميل الصفحة بقوة (<code>Ctrl+Shift+R</code>).</li>
+            <li>إذا ظهر قسم فارغاً فتأكد من إضافة بطاقات أو اختيار منتجات/تصنيفات داخل إعدادات القسم في محرر الثيم.</li>
+            <li>شريط الشحن المجاني في السلة يقرأ قواعد الشحن من إعدادات لوحة تحكم زد تلقائياً.</li>
+          </ol>
+        </section>
+
+        <section id="ar-support">
+          <h2>٧. الدعم الفني وسجل التغييرات</h2>
+          <p>للدعم الفني، تواصل عبر البريد المعتمد في صفحة الثيم على سوق ثيمات زد (أوقات العمل السعودية: أول رد خلال ٤ ساعات عمل للحالات الحرجة، ٨ ساعات للعالية، ويوم عمل للمتوسطة).</p>
+          <ul>
+            <li><strong>1.1.2 (٣٠ ديسمبر ٢٠٢٦):</strong> تحسين سطوع لون التمييز إلى النحاسي المحمّص (<code>#B07246</code>) وتقوية الخط التحريري، وضبط شامل للريسبونسيف وأحجام الخطوط والفوتر على الجوال.</li>
+            <li><strong>1.1.1 (٣٠ ديسمبر ٢٠٢٦):</strong> إصلاح القيم الافتراضية لشريط التقييمات وتباين الهيرو بدون صورة، واعتماد الباليت التحريرية البيضاء النقية مع أنيميشن السلة وزر واتساب العائم.</li>
+            <li><strong>1.1.0 (٣٠ ديسمبر ٢٠٢٦):</strong> إضافة أقسام اختر قهوتك التفاعلي، مزايا المحمصة، العدّاد التنازلي، البانرات الشبكية، قصة المحمصة، الهيدر الثابت، البحث العائم، وشريط التنقل السفلي للجوال.</li>
+            <li><strong>1.0.0 (٣٠ ديسمبر ٢٠٢٦):</strong> الإصدار الأول.</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ENGLISH CONTENT -->
+      <div data-lang="en">
+        <div class="hero-card">
+          <span class="kicker">Merchant Guide — Zid Vitrin</span>
+          <h1>Bunn Theme Documentation</h1>
+          <p>A dedicated storefront theme for specialty coffee roasters and coffee &amp; dates gift shops on Zid. Version 1.1.2 — built for Arabic (RTL) and English (LTR).</p>
+        </div>
+
+        <section id="en-about">
+          <h2>1. What Bunn is</h2>
+          <p><strong>Bunn</strong> is designed specifically for specialty coffee roasters and coffee-and-dates gift shops. It highlights origin, process, roast level, and brew recipes, and helps shoppers pick their ideal roast.</p>
+          <div class="note">
+            <strong>Clear boundaries:</strong>
+            <ul>
+              <li>Subscribe &amp; Save displays plans and links to your product or subscription app; recurring billing is handled by your subscription app.</li>
+              <li>Reviews Strip displays merchant-curated highlights; verified store product reviews appear automatically on each product page.</li>
+              <li>Brew Method tiles link to categories you create in your Zid store dashboard first.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="en-install">
+          <h2>2. Installation &amp; Activation</h2>
+          <ol>
+            <li>Open your <strong>Zid</strong> store dashboard.</li>
+            <li>Go to <strong>Online Store → Themes</strong>.</li>
+            <li>Activate <strong>Bunn</strong> and pick your preferred preset (Dark Roaster or Light Hospitality &amp; Gifts).</li>
+            <li>Open the <strong>Theme Editor</strong> to customize sections, colors, and logo.</li>
+          </ol>
+        </section>
+
+        <section id="en-sections">
+          <h2>3. Homepage Sections (13 Sections)</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4>Hero Banner</h4>
+              <p>Separate desktop/mobile images or muted looping video, directional overlay, heading, and two CTAs.</p>
+            </div>
+            <div class="card">
+              <h4>Roastery Highlights</h4>
+              <p>Clean icon cards for fresh weekly roasting, chilled shipping, gift wrapping, and secure payments.</p>
+            </div>
+            <div class="card">
+              <h4>Interactive Coffee Finder</h4>
+              <p>Shoppers choose brew method and flavor notes to get an instant coffee recommendation with zero external apps.</p>
+            </div>
+            <div class="card">
+              <h4>Roast Profiles</h4>
+              <p>Bag photo, origin, process, 5-dot roast indicator, and tasting notes linked directly to products.</p>
+            </div>
+            <div class="card">
+              <h4>Brew Methods</h4>
+              <p>Visual category tiles (V60, Espresso, Cold Brew, Saudi Coffee) linking to store categories.</p>
+            </div>
+            <div class="card">
+              <h4>Brew Guide</h4>
+              <p>Recipe steps with dose, grind, time, ratio, and water temperature in table, cards, or timeline layout.</p>
+            </div>
+            <div class="card">
+              <h4>Countdown Offer</h4>
+              <p>Live Days/Hours/Minutes/Seconds timer for seasonal offers and gift bundles.</p>
+            </div>
+            <div class="card">
+              <h4>Promo Bento Grid</h4>
+              <p>Asymmetric editorial banners for hospitality boxes, brew gear, and corporate gifting.</p>
+            </div>
+            <div class="card">
+              <h4>Brand Story &amp; Stats</h4>
+              <p>Editorial story block paired with 3 key roastery metrics.</p>
+            </div>
+            <div class="card">
+              <h4>Subscribe &amp; Save</h4>
+              <p>Plan cards with discount badges, flexible image/text ordering, and custom CTA colors.</p>
+            </div>
+            <div class="card">
+              <h4>Reviews Strip</h4>
+              <p>Curated customer quotes with star ratings, verified buyer badges, and optional aggregate score.</p>
+            </div>
+            <div class="card">
+              <h4>Products &amp; Categories</h4>
+              <p>Grid or carousel layouts with uniform product cards, discount badges, and add-to-cart feedback.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="en-settings">
+          <h2>4. Theme Settings</h2>
+          <ul>
+            <li><strong>Theme Colors &amp; Radius:</strong> Customize background, surface, primary, accent, and border radius from Layout Settings; changes propagate across the entire storefront, scrollbar, and Zid dialogs.</li>
+            <li><strong>Fonts &amp; Spacing:</strong> Choose from IBM Plex Sans Arabic, Cairo, Tajawal, Almarai, and more, plus desktop/mobile section padding.</li>
+            <li><strong>Header &amp; Mobile Bar:</strong> Fixed-on-scroll frosted header, floating search modal, and optional mobile bottom navigation bar (toggleable in Header Settings).</li>
+            <li><strong>Floating WhatsApp:</strong> Enable in Layout Settings → Floating WhatsApp and add your number with country code and optional prefilled message.</li>
+          </ul>
+        </section>
+
+        <section id="en-media">
+          <h2>5. Recommended Image Sizes &amp; RTL/LTR</h2>
+          <table>
+            <thead>
+              <tr><th>Placement</th><th>Recommended Size (px)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hero — Desktop</td><td>1600 × 900 or larger</td></tr>
+              <tr><td>Hero — Mobile</td><td>960 × 1242</td></tr>
+              <tr><td>Roast Profile Cards</td><td>800 × 1000 (4:5)</td></tr>
+              <tr><td>Brew Methods &amp; Subscribe</td><td>800 × 800 (1:1)</td></tr>
+              <tr><td>Brand Story</td><td>960 × 760</td></tr>
+              <tr><td>Logo</td><td>200 × 80 (Desktop) / 150 × 60 (Mobile)</td></tr>
+            </tbody>
+          </table>
+          <p>Both Arabic (RTL) and English (LTR) layouts mirror automatically when switching store language.</p>
+        </section>
+
+        <section id="en-troubleshooting">
+          <h2>6. Integrations &amp; Troubleshooting</h2>
+          <p><strong>Fully supported:</strong> Cart &amp; product payment widgets, Apple Pay Quick Checkout, bank discounts, region/language dialog, loyalty points, wishlist, gift orders, and product reviews.</p>
+          <ol>
+            <li>Hard-refresh (<code>Ctrl+Shift+R</code> / <code>Cmd+Shift+R</code>) if style changes do not appear immediately.</li>
+            <li>If a section shows an empty state, add items or pick products/categories in the Theme Editor.</li>
+            <li>The free-shipping progress bar reads directly from your Zid shipping rules.</li>
+          </ol>
+        </section>
+
+        <section id="en-support">
+          <h2>7. Support &amp; Changelog</h2>
+          <p>For support, contact the email listed on the Zid Theme Market page (Saudi business hours: 4h Critical, 8h High, 1 business day Medium).</p>
+          <ul>
+            <li><strong>1.1.2 (30 Dec 2026):</strong> Brightened default accent to warm roasted copper (<code>#B07246</code>), strengthened kicker hairlines, and polished mobile/tablet responsive typography and footer clearance.</li>
+            <li><strong>1.1.1 (30 Dec 2026):</strong> Removed placeholder review counts, fixed no-media hero contrast, adopted crisp gallery-white palette, added cart animation and refined borderless WhatsApp button.</li>
+            <li><strong>1.1.0 (30 Dec 2026):</strong> Added Coffee Finder, Roastery Highlights, Countdown Offer, Promo Bento, Brand Story, fixed-on-scroll header, floating search modal, and mobile bottom bar.</li>
+            <li><strong>1.0.0 (30 Dec 2026):</strong> Initial release.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <span data-lang="ar">ثيم بُن (Bunn) لمتاجر زد — الإصدار 1.1.2</span>
+    <span data-lang="en">Bunn Theme for Zid — Version 1.1.2</span>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("btn-ar").classList.toggle("active", lang === "ar");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+    }
+    if (new URLSearchParams(location.search).get("lang") === "en") setLang("en");
+  </script>
+</body>
+</html>
